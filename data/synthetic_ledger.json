@@ -1,0 +1,101 @@
+{
+  "discrepancies": [
+    {
+      "id": "DISC-1001",
+      "error_code": "ERR_UNMAPPED_GL_ACCOUNT",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "source_system": "ERP-Core",
+      "target_system": "D365-Finance",
+      "document_id": "INV-2026-08421",
+      "idempotency_key": "ERP-Core:INV-2026-08421:v1",
+      "legal_entity": "DE01",
+      "currency": "EUR",
+      "erp_amount": 14250.00,
+      "d365_amount": 0.00,
+      "erp_gl_code": "4100-DE-NEW",
+      "d365_account": null,
+      "tax_code": "DE-DOM-19",
+      "customer_country": "DE",
+      "dlq_topic": "finance.ledger.events.dlq",
+      "summary": "ERP invoice INV-2026-08421 failed D365 Finance posting because GL code 4100-DE-NEW has no active account mapping."
+    },
+    {
+      "id": "DISC-1002",
+      "error_code": "ERR_VAT_CODE_MISMATCH",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "source_system": "ERP-Core",
+      "target_system": "D365-Finance",
+      "document_id": "INV-2026-08499",
+      "idempotency_key": "ERP-Core:INV-2026-08499:v1",
+      "legal_entity": "DE01",
+      "currency": "EUR",
+      "erp_amount": 28900.00,
+      "d365_amount": 0.00,
+      "erp_gl_code": "4125-EU-B2B",
+      "d365_account": "412500",
+      "tax_code": "DE-DOM-19",
+      "customer_country": "SE",
+      "dlq_topic": "finance.ledger.events.dlq",
+      "summary": "EU B2B invoice for Swedish customer (verified EU VAT ID) arrived with German domestic tax code DE-DOM-19 instead of EU-RC-0."
+    },
+    {
+      "id": "DISC-1003",
+      "error_code": "ERR_IDEMPOTENCY_CONFLICT",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "source_system": "ERP-Core",
+      "target_system": "D365-Finance",
+      "document_id": "INV-2026-08312",
+      "idempotency_key": "ERP-Core:INV-2026-08312:v1",
+      "legal_entity": "DE01",
+      "currency": "EUR",
+      "erp_amount": 9650.00,
+      "d365_amount": 9200.00,
+      "erp_gl_code": "4000-DE-SALES",
+      "d365_account": "400000",
+      "tax_code": "DE-DOM-19",
+      "customer_country": "DE",
+      "dlq_topic": "finance.ledger.events.dlq",
+      "summary": "Duplicate idempotency key ERP-Core:INV-2026-08312:v1 received with mutated amount (9650.00 EUR vs already-posted 9200.00 EUR)."
+    },
+    {
+      "id": "DISC-1004",
+      "error_code": "ERR_FX_TOLERANCE_EXCEEDED",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "source_system": "ERP-Core",
+      "target_system": "D365-Finance",
+      "document_id": "SETTLE-2026-01904",
+      "idempotency_key": "ERP-Core:SETTLE-2026-01904:v1",
+      "legal_entity": "DE01",
+      "currency": "EUR",
+      "erp_amount": 5120.42,
+      "d365_amount": 5120.00,
+      "erp_gl_code": "6890-FX-VAR",
+      "d365_account": "689000",
+      "tax_code": "EXEMPT",
+      "customer_country": "SE",
+      "dlq_topic": "finance.ledger.events.dlq",
+      "summary": "EUR/SEK settlement variance of 0.42 EUR exceeds automatic FX rounding tolerance of 0.05 EUR."
+    }
+  ],
+  "account_mappings": {
+    "4000-DE-SALES": {
+      "d365_account": "400000",
+      "description": "Domestic Revenue Germany (19% VAT)",
+      "expected_tax_code": "DE-DOM-19"
+    },
+    "4125-EU-B2B": {
+      "d365_account": "412500",
+      "description": "EU Intra-Community B2B Reverse Charge Revenue",
+      "expected_tax_code": "EU-RC-0"
+    },
+    "6890-FX-VAR": {
+      "d365_account": "689000",
+      "description": "FX Rounding Variance",
+      "expected_tax_code": "EXEMPT"
+    }
+  }
+}

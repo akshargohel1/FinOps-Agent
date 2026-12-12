@@ -1,0 +1,14 @@
+services:
+  finops-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - FINOPS_ENVIRONMENT=local
+      - FINOPS_ENFORCE_READ_ONLY_MCP=true
+      - FINOPS_REQUIRE_HUMAN_APPROVAL=true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
